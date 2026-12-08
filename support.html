@@ -1,94 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sniff - Support</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0D0D0F;
-            color: #e0e0e5;
-            line-height: 1.7;
-            padding: 40px 20px;
-        }
-        .container { max-width: 720px; margin: 0 auto; }
-        h1 {
-            color: #2DD47B;
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-        .tagline {
-            color: #A0A0A5;
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-        }
-        h2 {
-            color: #fff;
-            font-size: 1.25rem;
-            margin-top: 32px;
-            margin-bottom: 12px;
-        }
-        p, li { margin-bottom: 12px; }
-        ul { padding-left: 24px; }
-        a { color: #2DD47B; }
-        .contact-card {
-            background: #1C1C1E;
-            border-radius: 12px;
-            padding: 24px;
-            margin-top: 24px;
-        }
-        .contact-card a {
-            font-size: 1.1rem;
-        }
-        .faq-item { margin-bottom: 20px; }
-        .faq-item strong { color: #fff; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Sniff · Support</title>
+<meta name="description" content="Help and answers for Sniff, the nutrition and workout tracker.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Sniff Support</h1>
-        <p class="tagline">Your all-in-one nutrition and workout tracker.</p>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="support.html"><img src="assets/sniff-logo.png" alt="" width="60" height="40"><span>Sniff</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="support.html" aria-current="page">Support</a>
+    </nav>
+  </header>
 
-        <div class="contact-card">
-            <h2 style="margin-top: 0;">Get in Touch</h2>
-            <p>For bug reports, feature requests, or any questions:</p>
-            <p><a href="mailto:hello@wombatstrategies.com">hello@wombatstrategies.com</a></p>
-            <p>We typically respond within 48 hours.</p>
-        </div>
+  <div class="hero">
+    <h1>Sniff Support</h1>
+    <p class="meta">Nutrition and workouts in one place: <span class="dot p"></span>protein <span class="dot c"></span>carbs <span class="dot f"></span>fat, sets and reps.</p>
+  </div>
 
-        <h2>Frequently Asked Questions</h2>
+  <section class="card contact">
+    <h2 style="justify-content:center">Get in touch</h2>
+    <p class="muted">Bug reports, feature requests, or questions:</p>
+    <a class="btn" href="mailto:hello@wombatstrategies.com">hello@wombatstrategies.com</a>
+    <p class="muted small">We usually reply within 48 hours.</p>
+  </section>
 
-        <div class="faq-item">
-            <strong>How do I track a meal?</strong>
-            <p>Tap the sparkle icon in the center of the tab bar to open Sniff AI. You can snap a photo of your meal, describe it with text, or use voice input. Sniff will estimate the nutrition for you.</p>
-        </div>
+  <section class="card">
+    <h2>Frequently asked questions</h2>
 
-        <div class="faq-item">
-            <strong>How do I log a workout?</strong>
-            <p>Go to the Workout tab and tap "Start Empty Workout", or use a saved template. You can also describe your workout to Sniff AI and it will log the exercises and sets for you.</p>
-        </div>
+    <details open>
+      <summary>How do I log a meal?</summary>
+      <p>Tap the pig snout button in the center of the tab bar to open Sniff AI. Describe what you ate, use voice input, or attach photos. You can log several meals in one message and attach more than one photo. Sniff makes one food card per meal. You can also search foods, scan a barcode, or scan a nutrition label from the Nutrition tab.</p>
+    </details>
 
-        <div class="faq-item">
-            <strong>How does Apple Health sync work?</strong>
-            <p>Sniff reads your body weight, steps, and active calories from Apple Health, and writes your completed workouts back. Grant permissions when prompted on first launch, or enable them in Settings > Health > Sniff.</p>
-        </div>
+    <details>
+      <summary>Can I edit what Sniff AI suggests?</summary>
+      <p>Yes. Each suggestion appears as an editable card. Adjust foods, servings, or values, then save cards one at a time or tap <strong>Save all</strong>. Nothing is logged until you confirm.</p>
+    </details>
 
-        <div class="faq-item">
-            <strong>Can I edit AI estimates before saving?</strong>
-            <p>Yes. After Sniff AI analyzes your meal or workout, you'll see an editable review screen where you can adjust any values before confirming.</p>
-        </div>
+    <details>
+      <summary>How do I log a workout?</summary>
+      <p>Open the Workout tab and start an empty workout or a saved template. You can also tell Sniff AI what you did, and it will put together a workout card for you to review and save.</p>
+    </details>
 
-        <div class="faq-item">
-            <strong>How do I delete my account?</strong>
-            <p>Email us at the address above and we'll remove your account and all associated data within 30 days.</p>
-        </div>
+    <details>
+      <summary>What does Sniff read from Apple Health?</summary>
+      <p>With your permission, Sniff reads body weight, steps, active calories, sleep, dietary calories and macros, and workouts from other apps and devices, such as Apple Watch or Oura, including their distance. Sniff writes your body weight to Apple Health when you log it through Sniff AI. To change access, open the iOS Settings app and go to Health → Data Access &amp; Devices → Sniff.</p>
+    </details>
 
-        <div class="faq-item">
-            <strong>Is my data private?</strong>
-            <p>Yes. Your data is stored securely in Firebase with per-user access rules. We don't sell or share your data. Read our full <a href="privacy-policy.html">Privacy Policy</a>.</p>
-        </div>
-    </div>
+    <details>
+      <summary>How do I start a fresh Sniff AI conversation?</summary>
+      <p>Tap the <strong>New chat</strong> (pencil) button at the top of Sniff AI. This clears your saved chat history, which holds your last 30 messages.</p>
+    </details>
+
+    <details>
+      <summary>How do I delete my account?</summary>
+      <p>Go to <strong>Settings → Delete Account</strong> in the app. This deletes your account and its data. You can also email us and we’ll delete your account and data within 30 days.</p>
+    </details>
+
+    <details>
+      <summary>Is my data private?</summary>
+      <p>Your data is stored in Firebase with per-user access rules, and we don’t sell it or use it for ads. Sniff AI sends your messages and relevant app data to AI providers so it can answer. See the <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>A note on AI estimates</h2>
+    <p class="note">Sniff and Sniff AI give general wellness information and estimates, not medical advice. Calorie and macro estimates, especially from photos, can be off, so check them before saving. Talk to a doctor or registered dietitian about medical or dietary decisions.</p>
+  </section>
+
+  <footer class="site">
+    <p><a href="privacy-policy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="mailto:hello@wombatstrategies.com">hello@wombatstrategies.com</a></p>
+    <p>Nutrition data from USDA FoodData Central and Open Food Facts (Open Database License).</p>
+    <p>© 2026 Sniff</p>
+  </footer>
+</div>
 </body>
 </html>

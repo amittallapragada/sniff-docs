@@ -1,95 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sniff - Privacy Policy</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0D0D0F;
-            color: #e0e0e5;
-            line-height: 1.7;
-            padding: 40px 20px;
-        }
-        .container { max-width: 720px; margin: 0 auto; }
-        h1 {
-            color: #2DD47B;
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-        .updated {
-            color: #A0A0A5;
-            font-size: 0.9rem;
-            margin-bottom: 32px;
-        }
-        h2 {
-            color: #fff;
-            font-size: 1.25rem;
-            margin-top: 32px;
-            margin-bottom: 12px;
-        }
-        p, li { margin-bottom: 12px; }
-        ul { padding-left: 24px; }
-        a { color: #2DD47B; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Sniff · Privacy Policy</title>
+<meta name="description" content="How Sniff collects, uses, and protects your data.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: December 3, 2026</p>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="support.html"><img src="assets/sniff-logo.png" alt="" width="60" height="40"><span>Sniff</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="privacy-policy.html" aria-current="page">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
 
-        <p>Sniff ("we", "our", or "the app") is a fitness and nutrition tracking app developed by Amit Tallapragada. Your privacy matters to us. This policy explains what data we collect, how we use it, and your choices.</p>
+  <div class="hero">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: December 8, 2026</p>
+  </div>
 
-        <h2>1. Data We Collect</h2>
-        <p><strong>Account information.</strong> When you sign up we collect your email address and password. Passwords are managed by Firebase Authentication and are never stored in plaintext.</p>
+  <section class="card">
+    <p>Sniff (“we”, “our”, or “the app”) is a nutrition and workout tracking app for iOS, developed by Wombat Strategies. This policy explains what data Sniff collects, how it is used, who it is shared with, and the choices you have. Sniff is intended for users in the United States.</p>
+  </section>
 
-        <p><strong>Nutrition and workout data.</strong> Meals, food logs, macro goals, workout sessions, exercise sets, and journal entries you create in the app are stored in Google Cloud Firestore under your user account.</p>
+  <section class="card">
+    <h2>1. Data we collect</h2>
+    <h3>Account information</h3>
+    <p>Your email address and sign-in credentials when you create an account with email and password or sign in with Google. Authentication is handled by Firebase Authentication; we never see or store your password in plaintext.</p>
+    <h3>What you log</h3>
+    <p>Food logs, custom foods, saved meals and recipes, macro and weekly goals, workouts, templates, custom exercises, body weight, journal entries, and app preferences. This is stored in Google Cloud Firestore under your account.</p>
+    <h3>Frequent foods</h3>
+    <p>To speed up logging, Sniff keeps a per-account list of foods you log often, with how often you log them and the serving size you last used.</p>
+    <h3>Sniff AI chat history</h3>
+    <p>Your most recent 30 Sniff AI messages are stored with your account so the assistant keeps context between sessions. Photos you attach are not saved in this history. Tap the <strong>New chat</strong> (pencil) button in Sniff AI at any time to clear it.</p>
+    <h3>Photos</h3>
+    <p>Progress photos are stored in Firebase Storage in a private folder only your account can access. Meal and nutrition label photos you send for analysis are processed as described in section 3 and are not saved by Sniff.</p>
+    <h3>Voice input</h3>
+    <p>Voice input uses Apple’s Speech framework. Sniff does not require on-device recognition, so Apple may process your audio on its servers under Apple’s own privacy policy. Sniff does not send audio to our servers; only the resulting text is used.</p>
+    <h3>Crash and usage data</h3>
+    <p>We use Firebase Crashlytics and Firebase Analytics, which automatically collect crash reports, device and app version information, and general app usage events. Sniff does not attach your account ID, email, or health data to these reports, but they are tied to an app-instance identifier generated by Firebase.</p>
+  </section>
 
-        <p><strong>Health data.</strong> With your permission, we read and write data from Apple HealthKit, including body weight, workouts, steps, active calories, and dietary information. Health data is never sent to third-party advertising or data-broker services.</p>
+  <section class="card">
+    <h2>2. Apple Health</h2>
+    <p>With your permission, Sniff <strong>reads</strong> from Apple Health:</p>
+    <ul>
+      <li>Body weight</li>
+      <li>Steps and active calories</li>
+      <li>Sleep</li>
+      <li>Workouts recorded by other apps and devices (such as Apple Watch or Oura), including walking/running, cycling, and swimming distance</li>
+      <li>Dietary energy, protein, carbohydrates, and fat</li>
+    </ul>
+    <p>Sniff <strong>writes</strong> to Apple Health only when you log your body weight through Sniff AI. Sniff asks for permission to write workouts, but does not currently save workouts to Apple Health.</p>
+    <p>Apple Health data is never used for advertising or marketing, never sold, and never shared with third parties except as needed to provide Sniff’s features, including the Sniff AI processing described below. You can change permissions any time in the iOS Settings app under Health → Data Access &amp; Devices → Sniff.</p>
+  </section>
 
-        <p><strong>Photos.</strong> Progress photos you take are stored in Firebase Storage in a private folder accessible only to your account. Meal photos sent to the AI feature are processed by Google Gemini and are not retained after analysis.</p>
+  <section class="card">
+    <h2>3. AI features</h2>
+    <h3>Sniff AI chat</h3>
+    <p>When you chat with Sniff AI, your messages are sent to our server (Firebase Cloud Functions) and then to a third-party AI model provider through OpenRouter. To answer your question, the assistant may read and include relevant app data, such as food logs, workouts (including Apple Health workouts), sleep, steps, active calories, body weight, journal entries, and your goals. Anything the assistant proposes to log is shown to you as an editable card and is saved only when you confirm.</p>
+    <h3>Meal photos and text parsing</h3>
+    <p>Meal photos, nutrition label photos, and food or workout descriptions you submit for analysis are sent through our server to Google Gemini to produce estimates.</p>
+    <p>Sniff AI chat requests are routed only to AI provider endpoints that do not store your prompts or responses (zero data retention) and do not use them to train models.</p>
+    <p><!-- VERIFY: Gemini API key is on a paid (billing-enabled) tier, which Google does not use for training -->Meal photo and description analysis uses Google's paid Gemini API, which Google does not use to train its models. Providers process data under their own terms and privacy policies.</p>
+  </section>
 
-        <p><strong>Voice input.</strong> Speech recognition is performed entirely on-device using Apple's SFSpeechRecognizer. Audio is not sent to our servers.</p>
+  <section class="card">
+    <h2>4. Food search and the shared food database</h2>
+    <p>Food search queries and scanned barcodes are sent to USDA FoodData Central and Open Food Facts to find nutrition information. Food items you log may be added to Sniff’s shared food database so other users can find them. These entries contain only the food’s name, brand, serving, barcode, and nutrition values, plus a log count — never your account ID or other personal identifiers.</p>
+    <p>If you mark a recipe as public, the recipe (name, ingredients, servings) is visible to other Sniff users and is stored with an internal account identifier so you can edit or delete it.</p>
+    <p class="muted small">Nutrition data from USDA FoodData Central and Open Food Facts (Open Database License).</p>
+  </section>
 
-        <p><strong>Crash and performance data.</strong> We use Firebase Crashlytics and Analytics to collect anonymous crash reports and app performance metrics. These are not linked to your identity.</p>
+  <section class="card">
+    <h2>5. Notifications</h2>
+    <p>Reminders (such as step, food, workout, journal, and progress photo nudges) are scheduled locally on your device. Sniff does not use a push notification server.</p>
+  </section>
 
-        <h2>2. How We Use Your Data</h2>
-        <ul>
-            <li>To provide and personalize the app's core features (tracking nutrition, workouts, goals, and progress).</li>
-            <li>To process AI-powered food and workout estimates via Google Gemini.</li>
-            <li>To sync data with Apple Health when you grant permission.</li>
-            <li>To diagnose crashes and improve app stability.</li>
-        </ul>
+  <section class="card">
+    <h2>6. How we use and share data</h2>
+    <ul>
+      <li>To provide the app’s features: tracking, goals, progress, Sniff AI, and Apple Health integration.</li>
+      <li>To diagnose crashes and improve stability.</li>
+    </ul>
+    <p>We do not sell or rent your personal data, and we do not share it for advertising. We share data only with these service providers, solely to run Sniff:</p>
+    <ul>
+      <li><strong>Google Firebase</strong>: authentication, database, file storage, cloud functions, analytics, and crash reporting</li>
+      <li><strong>OpenRouter</strong> and the AI model provider it routes to: Sniff AI chat</li>
+      <li><strong>Google Gemini</strong>: photo and text analysis</li>
+      <li><strong>USDA FoodData Central</strong> and <strong>Open Food Facts</strong>: food search</li>
+      <li><strong>Apple</strong>: HealthKit and speech recognition</li>
+    </ul>
+    <p>Strava integration is not currently offered.</p>
+  </section>
 
-        <h2>3. Third-Party Services</h2>
-        <p>We use the following third-party services, each governed by their own privacy policies:</p>
-        <ul>
-            <li><strong>Firebase</strong> (Google) &mdash; authentication, database, storage, analytics, and crashlytics.</li>
-            <li><strong>Google Gemini</strong> &mdash; AI-powered meal and workout analysis.</li>
-            <li><strong>USDA FoodData Central &amp; Open Food Facts</strong> &mdash; food nutrition databases.</li>
-            <li><strong>Apple HealthKit</strong> &mdash; health and fitness data sync.</li>
-        </ul>
+  <section class="card">
+    <h2>7. Retention and deletion</h2>
+    <p>Your data is kept for as long as you have an account. You can delete your account in the app under <strong>Settings → Delete Account</strong>, which deletes your account and its associated data. You can also email us at the address below and we will delete your account and data within 30 days. Food entries already in the shared food database contain no personal identifiers and are not removed.</p>
+  </section>
 
-        <h2>4. Data Sharing</h2>
-        <p>We do not sell, rent, or share your personal data with third parties for advertising or marketing purposes. Data is shared only with the service providers listed above, solely to operate the app's features.</p>
+  <section class="card">
+    <h2>8. Security</h2>
+    <p>Data is sent over HTTPS. Firebase security rules restrict your data and progress photos to your own account. AI requests require you to be signed in and are rate-limited per user.</p>
+  </section>
 
-        <h2>5. Data Retention and Deletion</h2>
-        <p>Your data is retained as long as you have an active account. You can delete your account and all associated data by contacting us at the email below. Upon deletion, your data is removed from our systems within 30 days.</p>
+  <section class="card">
+    <h2>9. Health information</h2>
+    <p class="note">Sniff and Sniff AI provide general wellness information and estimates. They are not medical advice and are not a substitute for a doctor, dietitian, or other qualified professional. Nutrition and calorie estimates, especially from photos, can be wrong; review them before saving.</p>
+  </section>
 
-        <h2>6. Security</h2>
-        <p>All data is transmitted over HTTPS. Firebase enforces per-user security rules, ensuring users can only access their own data. Progress photos are stored in private, user-scoped directories.</p>
+  <section class="card">
+    <h2>10. Children</h2>
+    <p>Sniff is for people 13 and older. We do not knowingly collect data from children under 13. If you believe a child has created an account, contact us and we will delete it.</p>
+  </section>
 
-        <h2>7. Children's Privacy</h2>
-        <p>Sniff is not directed at children under 13. We do not knowingly collect data from children under 13.</p>
+  <section class="card">
+    <h2>11. Changes</h2>
+    <p>We may update this policy. The date at the top shows the latest revision; significant changes will be noted in the app or on this page.</p>
+  </section>
 
-        <h2>8. Changes to This Policy</h2>
-        <p>We may update this policy from time to time. The "last updated" date at the top will reflect the most recent revision.</p>
+  <section class="card contact">
+    <h2 style="justify-content:center">Contact us</h2>
+    <p class="muted">Questions about this policy or your data?</p>
+    <a class="btn" href="mailto:hello@wombatstrategies.com">hello@wombatstrategies.com</a>
+  </section>
 
-        <h2>9. Contact Us</h2>
-        <p>If you have questions about this privacy policy or your data, contact us at:<br>
-        <a href="mailto:hello@wombatstrategies.com">hello@wombatstrategies.com</a></p>
-    </div>
+  <footer class="site">
+    <p><a href="privacy-policy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="mailto:hello@wombatstrategies.com">hello@wombatstrategies.com</a></p>
+    <p>Nutrition data from USDA FoodData Central and Open Food Facts (Open Database License).</p>
+    <p>© 2026 Sniff</p>
+  </footer>
+</div>
 </body>
 </html>
