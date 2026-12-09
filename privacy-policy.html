@@ -40,9 +40,9 @@
     <h3>Frequent foods</h3>
     <p>To speed up logging, Sniff keeps a per-account list of foods you log often, with how often you log them and the serving size you last used.</p>
     <h3>Sniff AI chat history</h3>
-    <p>Your most recent 30 Sniff AI messages are stored with your account so the assistant keeps context between sessions. Photos you attach are not saved in this history. Tap the <strong>New chat</strong> (pencil) button in Sniff AI at any time to clear it.</p>
+    <p>Your most recent 30 Sniff AI messages are stored with your account so the assistant keeps context between sessions. Photos you attach are not saved with this history on our servers; they are kept only on your device, alongside those messages, and deleted when the messages leave the 30-message history, when you start a new chat, or when you sign out. Tap the <strong>New chat</strong> (pencil) button in Sniff AI at any time to clear it.</p>
     <h3>Photos</h3>
-    <p>Progress photos are stored in Firebase Storage in a private folder only your account can access. Meal and nutrition label photos you send for analysis are processed as described in section 3 and are not saved by Sniff.</p>
+    <p>Progress photos are stored in Firebase Storage in a private folder only your account can access. Photos you send to Sniff AI are processed as described in section 3 and are not saved on Sniff’s servers.</p>
     <h3>Voice input</h3>
     <p>Voice input uses Apple’s Speech framework. Sniff does not require on-device recognition, so Apple may process your audio on its servers under Apple’s own privacy policy. Sniff does not send audio to our servers; only the resulting text is used.</p>
     <h3>Crash and usage data</h3>
@@ -67,9 +67,9 @@
     <h2>3. AI features</h2>
     <h3>Sniff AI chat</h3>
     <p>When you chat with Sniff AI, your messages are sent to our server (Firebase Cloud Functions) and then to a third-party AI model provider through OpenRouter. To answer your question, the assistant may read and include relevant app data, such as food logs, workouts (including Apple Health workouts), sleep, steps, active calories, body weight, journal entries, and your goals. Anything the assistant proposes to log is shown to you as an editable card and is saved only when you confirm.</p>
-    <h3>Meal photos and text parsing</h3>
-    <p>Meal photos, nutrition label photos, and food or workout descriptions you submit for analysis are sent through our server to Google Gemini to produce estimates.</p>
-    <p>Sniff AI chat requests are routed only to AI provider endpoints that do not store your prompts or responses (zero data retention) and do not use them to train models.</p>
+    <h3>Photos and text parsing</h3>
+    <p>Photos you send to Sniff AI (for example a meal, a nutrition label, or a workout program) are first sent through our server to the Sniff AI chat provider through OpenRouter, which reads the photo and decides what it shows. Meal and nutrition label photos, and food descriptions you submit for analysis, are then sent through our server to Google Gemini to estimate nutrition.</p>
+    <p>Sniff AI chat requests, including photos sent to the chat provider, are routed only to AI provider endpoints that do not store your prompts or responses (zero data retention) and do not use them to train models.</p>
     <p>Meal photo and description analysis uses Google's paid Gemini API, which Google does not use to train its models. Providers process data under their own terms and privacy policies.</p>
   </section>
 
@@ -94,8 +94,8 @@
     <p>We do not sell or rent your personal data, and we do not share it for advertising. We share data only with these service providers, solely to run Sniff:</p>
     <ul>
       <li><strong>Google Firebase</strong>: authentication, database, file storage, cloud functions, analytics, and crash reporting</li>
-      <li><strong>OpenRouter</strong> and the AI model provider it routes to: Sniff AI chat</li>
-      <li><strong>Google Gemini</strong>: photo and text analysis</li>
+      <li><strong>OpenRouter</strong> and the AI model provider it routes to: Sniff AI chat and reading photos you send to it</li>
+      <li><strong>Google Gemini</strong>: meal and nutrition label photo analysis, and food text analysis</li>
       <li><strong>USDA FoodData Central</strong> and <strong>Open Food Facts</strong>: food search</li>
       <li><strong>Apple</strong>: HealthKit and speech recognition</li>
     </ul>
