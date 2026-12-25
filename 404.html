@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Join on Sniff</title>
+<meta name="description" content="Connect with your coach on Sniff to unlock your workout templates, nutrition targets, and weekly check-ins.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1, h2, .brand span, .display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-optical-sizing: auto;
+  }
+  .page-wrap {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .invite-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(27, 39, 33, 0.06);
+  }
+  .mascot {
+    width: 78px;
+    height: auto;
+    margin: 0 auto 14px;
+    display: block;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-ink, #2d5a43);
+    background: rgba(143, 185, 161, 0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.3rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .subtitle {
+    color: var(--text-2);
+    font-size: 0.98rem;
+    margin: 0 0 24px;
+  }
+  .code-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+    border: 1.5px dashed var(--sage);
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+  }
+  .code-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text);
+  }
+  .copy-btn {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .copy-btn:hover { opacity: 0.8; }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--sage);
+    color: #1B2721;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px 24px;
+    border-radius: 999px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .cta-primary:hover { color: #1B2721; opacity: 0.92; transform: translateY(-1px); }
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 11px 20px;
+    border-radius: 999px;
+  }
+  .steps {
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    font-size: 0.88rem;
+    color: var(--text-2);
+  }
+  .steps strong { color: var(--text); }
+  .steps ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  .steps li { margin: 4px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <main class="page-wrap">
+    <!-- Coach Invite View (/join/<CODE>) -->
+    <section id="join-view" class="invite-card hidden">
+      <img class="mascot" src="/assets/sniff-logo.png" alt="Sniff" width="78" height="52">
+      <span class="eyebrow">Coach Invite</span>
+      <h1>Connect with your coach on Sniff</h1>
+      <p class="subtitle">
+        Open Sniff on your iPhone to sync your workout templates, daily macro targets, and weekly check-ins.
+      </p>
+
+      <div class="code-box">
+        <span id="invite-code" class="code-value"></span>
+        <button id="copy-code-btn" type="button" class="copy-btn">Copy</button>
+      </div>
+
+      <div class="actions">
+        <a id="open-app-link" href="sniff://join/" class="cta-primary">Open in Sniff App</a>
+        <a href="/" class="cta-secondary">Learn more about Sniff</a>
+      </div>
+
+      <div class="steps">
+        <strong>How to link manually:</strong>
+        <ol>
+          <li>Open <strong>Sniff</strong> on your iPhone (or install it via TestFlight / App Store).</li>
+          <li>Go to <strong>Profile &rarr; Connect Coach</strong> (or enter the code during onboarding).</li>
+          <li>Enter code <strong id="invite-code-inline"></strong> to link with your coach.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Generic 404 Fallback -->
+    <section id="not-found-view" class="invite-card hidden">
+      <img class="mascot" src="/assets/sniff-logo.png" alt="Sniff" width="78" height="52">
+      <span class="eyebrow">404</span>
+      <h1>Page not found</h1>
+      <p class="subtitle">
+        We couldn't find the page you were looking for.
+      </p>
+      <div class="actions">
+        <a href="/" class="cta-primary">Back to Sniff</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var path = window.location.pathname || '';
+      var match = path.match(/^\/join\/([A-Za-z0-9_-]+)\/?$/i);
+      if (match && match[1]) {
+        var code = match[1].toUpperCase();
+        document.title = 'Join on Sniff — Code ' + code;
+        document.getElementById('invite-code').textContent = code;
+        document.getElementById('invite-code-inline').textContent = code;
+        document.getElementById('open-app-link').href = 'sniff://join/' + encodeURIComponent(code);
+        document.getElementById('join-view').classList.remove('hidden');
+
+        var copyBtn = document.getElementById('copy-code-btn');
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+            });
+          }
+        });
+      } else {
+        document.title = 'Page Not Found — Sniff';
+        document.getElementById('not-found-view').classList.remove('hidden');
+      }
+    })();
+  </script>
+</body>
+</html>
